@@ -1,0 +1,641 @@
+import tkinter as tk
+import random
+
+# Tema oscuro - Colores base
+dark_bg = "#1e1e1e"
+dark_fg = "#ffffff"
+accent_color = "#4ca5f8"
+correct_color = "#4CAF50"
+error_color = "#e57373"
+hint_color = "#84b3ff"
+
+# ========== DICCIONARIOS ==========
+
+kana_data = {
+    "Kanji": {
+        "N5_Set1": [
+            {"char": "日", "romaji": "hi, nichi", "translation": "Sol/Día"},
+            {"char": "月", "romaji": "tsuki, getsu", "translation": "Luna/Mes"},
+            {"char": "火", "romaji": "hi, ka", "translation": "Fuego"},
+            {"char": "水", "romaji": "mizu, sui", "translation": "Agua"},
+            {"char": "木", "romaji": "ki, moku", "translation": "Árbol"},
+            {"char": "金", "romaji": "kane, kin", "translation": "Oro/Metal"},
+            {"char": "土", "romaji": "tsuchi, do", "translation": "Tierra"},
+            {"char": "山", "romaji": "yama", "translation": "Montaña"},
+            {"char": "川", "romaji": "kawa", "translation": "Río"},
+            {"char": "田", "romaji": "ta", "translation": "Arrozal"},
+            {"char": "人", "romaji": "hito", "translation": "Persona"},
+            {"char": "口", "romaji": "kuchi", "translation": "Boca"},
+            {"char": "目", "romaji": "me", "translation": "Ojo"},
+            {"char": "耳", "romaji": "mimi", "translation": "Oreja"},
+            {"char": "手", "romaji": "te", "translation": "Mano"},
+            {"char": "足", "romaji": "ashi", "translation": "Pie"},
+            {"char": "力", "romaji": "chikara", "translation": "Fuerza"},
+            {"char": "男", "romaji": "otoko", "translation": "Hombre"},
+            {"char": "女", "romaji": "onna", "translation": "Mujer"},
+            {"char": "子", "romaji": "ko", "translation": "Niño/Hijo"}
+        ],
+        "N5_Set2": [
+            {"char": "一", "romaji": "hito, ichi", "translation": "Uno"},
+            {"char": "二", "romaji": "futa, ni", "translation": "Dos"},
+            {"char": "三", "romaji": "mi, san", "translation": "Tres"},
+            {"char": "四", "romaji": "yo, shi", "translation": "Cuatro"},
+            {"char": "五", "romaji": "itsu, go", "translation": "Cinco"},
+            {"char": "六", "romaji": "mu, roku", "translation": "Seis"},
+            {"char": "七", "romaji": "nana, shichi", "translation": "Siete"},
+            {"char": "八", "romaji": "ya, hachi", "translation": "Ocho"},
+            {"char": "九", "romaji": "kokono, kyu", "translation": "Nueve"},
+            {"char": "十", "romaji": "to, ju", "translation": "Diez"},
+            {"char": "百", "romaji": "hyaku", "translation": "Cien"},
+            {"char": "千", "romaji": "sen", "translation": "Mil"},
+            {"char": "万", "romaji": "man", "translation": "Diez mil"},
+            {"char": "円", "romaji": "en", "translation": "Círculo/Yen"},
+            {"char": "上", "romaji": "ue, jo", "translation": "Arriba"},
+            {"char": "下", "romaji": "shita, ge", "translation": "Abajo"},
+            {"char": "左", "romaji": "hidari", "translation": "Izquierda"},
+            {"char": "右", "romaji": "migi", "translation": "Derecha"},
+            {"char": "中", "romaji": "naka, chu", "translation": "Medio/Dentro"},
+            {"char": "大", "romaji": "oo, dai", "translation": "Grande"}
+        ],
+        "N5_Set3": [
+            {"char": "小", "romaji": "chii, shou", "translation": "Pequeño"},
+            {"char": "学", "romaji": "manabu, gaku", "translation": "Aprender"},
+            {"char": "校", "romaji": "kou", "translation": "Escuela"},
+            {"char": "生", "romaji": "umu, sei", "translation": "Nacer/Vida"},
+            {"char": "先", "romaji": "saki, sen", "translation": "Delante/Futuro"},
+            {"char": "年", "romaji": "toshi, nen", "translation": "Año"},
+            {"char": "時", "romaji": "toki, ji", "translation": "Hora/Tiempo"},
+            {"char": "分", "romaji": "wakeru, bun", "translation": "Entender/Minuto"},
+            {"char": "前", "romaji": "mae, zen", "translation": "Frente/Antes"},
+            {"char": "後", "romaji": "ato, go", "translation": "Atrás/Después"},
+            {"char": "東", "romaji": "higashi, tou", "translation": "Este"},
+            {"char": "西", "romaji": "nishi, sei", "translation": "Oeste"},
+            {"char": "南", "romaji": "minami, nan", "translation": "Sur"},
+            {"char": "北", "romaji": "kita, hoku", "translation": "Norte"},
+            {"char": "友", "romaji": "tomo, yuu", "translation": "Amigo"},
+            {"char": "母", "romaji": "haha, bo", "translation": "Madre"},
+            {"char": "父", "romaji": "tousan, fu", "translation": "Padre"},
+            {"char": "兄", "romaji": "ani, kyou", "translation": "Hermano mayor"},
+            {"char": "妹", "romaji": "imouto, mai", "translation": "Hermana menor"},
+            {"char": "名", "romaji": "na, mei", "translation": "Nombre"}
+        ],
+        "N5_Set4": [
+            {"char": "国", "romaji": "kuni, koku", "translation": "País"},
+            {"char": "白", "romaji": "shiro, haku", "translation": "Blanco"},
+            {"char": "黒", "romaji": "kuro", "translation": "Negro"},
+            {"char": "赤", "romaji": "aka, seki", "translation": "Rojo"},
+            {"char": "青", "romaji": "ao, sei", "translation": "Azul"},
+            {"char": "雨", "romaji": "ame, u", "translation": "Lluvia"},
+            {"char": "雪", "romaji": "yuki, setsu", "translation": "Nieve"},
+            {"char": "風", "romaji": "kaze, fuu", "translation": "Viento"},
+            {"char": "空", "romaji": "sora, kuu", "translation": "Cielo"},
+            {"char": "花", "romaji": "hana, ka", "translation": "Flor"},
+            {"char": "林", "romaji": "hayashi, rin", "translation": "Bosque"},
+            {"char": "森", "romaji": "mori, shin", "translation": "Selva"},
+            {"char": "村", "romaji": "mura", "translation": "Pueblo"},
+            {"char": "町", "romaji": "machi, chou", "translation": "Ciudad"},
+            {"char": "道", "romaji": "michi, dou", "translation": "Camino"},
+            {"char": "門", "romaji": "mon", "translation": "Puerta"},
+            {"char": "車", "romaji": "kuruma, sha", "translation": "Coche"},
+            {"char": "馬", "romaji": "uma, ba", "translation": "Caballo"},
+            {"char": "犬", "romaji": "inu, ken", "translation": "Perro"},
+            {"char": "猫", "romaji": "neko", "translation": "Gato"}
+        ],
+        "N5_Set5": [
+            {"char": "家", "romaji": "ie, ka", "translation": "Casa"},
+            {"char": "店", "romaji": "mise, ten", "translation": "Tienda"},
+            {"char": "本", "romaji": "hon, moto", "translation": "Libro"},
+            {"char": "字", "romaji": "ji, aza", "translation": "Carácter/Letra"},
+            {"char": "紙", "romaji": "kami, shi", "translation": "Papel"},
+            {"char": "食", "romaji": "taberu, shoku", "translation": "Comer"},
+            {"char": "飲", "romaji": "nomu, in", "translation": "Beber"},
+            {"char": "見", "romaji": "miru, ken", "translation": "Ver"},
+            {"char": "聞", "romaji": "kiku, bun", "translation": "Escuchar"},
+            {"char": "書", "romaji": "kaku, sho", "translation": "Escribir"},
+            {"char": "話", "romaji": "hanasu, wa", "translation": "Hablar"},
+            {"char": "行", "romaji": "iku, kou", "translation": "Ir"},
+            {"char": "来", "romaji": "kuru, rai", "translation": "Venir"},
+            {"char": "入", "romaji": "hairu, nyuu", "translation": "Entrar"},
+            {"char": "出", "romaji": "deru, shutsu", "translation": "Salir"},
+            {"char": "立", "romaji": "tatsu, ritsu", "translation": "Levantarse"},
+            {"char": "休", "romaji": "yasumu, kyuu", "translation": "Descansar"},
+            {"char": "買", "romaji": "kau, bai", "translation": "Comprar"},
+            {"char": "売", "romaji": "uru, bai", "translation": "Vender"},
+            {"char": "知", "romaji": "shiru, chi", "translation": "Saber"}
+        ],
+        "N5_Set6": [
+            {"char": "電", "romaji": "den", "translation": "Electricidad"},
+            {"char": "気", "romaji": "ki, ke", "translation": "Espíritu/Aire"},
+            {"char": "音", "romaji": "oto, on", "translation": "Sonido"},
+            {"char": "何", "romaji": "nani, nan", "translation": "Qué"},
+            {"char": "毎", "romaji": "mai", "translation": "Cada"},
+            {"char": "今", "romaji": "ima, kon", "translation": "Ahora"},
+            {"char": "高", "romaji": "takai, kou", "translation": "Alto/Carero"},
+            {"char": "安", "romaji": "yasui, an", "translation": "Barato"},
+            {"char": "多", "romaji": "ooi, ta", "translation": "Mucho"},
+            {"char": "少", "romaji": "sukoshi, shou", "translation": "Poco"},
+            {"char": "古", "romaji": "furui, ko", "translation": "Viejo"},
+            {"char": "新", "romaji": "atarashii, shin", "translation": "Nuevo"},
+            {"char": "長", "romaji": "nagai, chou", "translation": "Largo"},
+            {"char": "短", "romaji": "mijikai, tan", "translation": "Corto"},
+            {"char": "半", "romaji": "han", "translation": "Mitad"},
+            {"char": "外", "romaji": "soto, gai", "translation": "Fuera"},
+            {"char": "間", "romaji": "aida, kan", "translation": "Intervalo"},
+            {"char": "午", "romaji": "go", "translation": "Mediodía"},
+            {"char": "天", "romaji": "ten", "translation": "Cielo"},
+            {"char": "鳥", "romaji": "tori", "translation": "Pájaro"}
+        ],
+        "N4_Set1": [
+            {"char": "会", "romaji": "au, kai", "translation": "Reunión/Encontrarse"},
+            {"char": "同", "romaji": "onaji, dou", "translation": "Mismo/Igual"},
+            {"char": "事", "romaji": "koto, ji", "translation": "Asunto/Cosa"},
+            {"char": "自", "romaji": "mizukara, ji", "translation": "Uno mismo"},
+            {"char": "社", "romaji": "yashiro, sha", "translation": "Compañía/Santuario"},
+            {"char": "発", "romaji": "hatsu", "translation": "Salida/Emitir"},
+            {"char": "者", "romaji": "mono, sha", "translation": "Persona"},
+            {"char": "地", "romaji": "chi, ji", "translation": "Tierra/Suelo"},
+            {"char": "業", "romaji": "waza, gyou", "translation": "Negocio/Vocación"},
+            {"char": "方", "romaji": "kata, hou", "translation": "Dirección/Modo"},
+            {"char": "新", "romaji": "atarashii, shin", "translation": "Nuevo"},
+            {"char": "場", "romaji": "ba, jou", "translation": "Lugar/Ubicación"},
+            {"char": "員", "romaji": "in", "translation": "Miembro/Empleado"},
+            {"char": "立", "romaji": "tatsu, ritsu", "translation": "Levantarse"},
+            {"char": "開", "romaji": "hiraku, kai", "translation": "Abrir"},
+            {"char": "手", "romaji": "te, shu", "translation": "Mano"},
+            {"char": "力", "romaji": "chikara, ryoku", "translation": "Fuerza"},
+            {"char": "問", "romaji": "tou, mon", "translation": "Pregunta/Problema"},
+            {"char": "代", "romaji": "kawari, dai", "translation": "Sustituto"},
+            {"char": "明", "romaji": "akarui, mei", "translation": "Brillante/Luz"}
+        ],
+        "N4_Set2": [
+            {"char": "到", "romaji": "itou", "translation": "Llegar"},
+            {"char": "京", "romaji": "kyou", "translation": "Capital"},
+            {"char": "建", "romaji": "tateru, ken", "translation": "Construir"},
+            {"char": "急", "romaji": "isogu, kyuu", "translation": "Prisa"},
+            {"char": "止", "romaji": "tomaru, shi", "translation": "Parar"},
+            {"char": "送", "romaji": "okuru, sou", "translation": "Enviar"},
+            {"char": "持", "romaji": "motsu, ji", "translation": "Tener"},
+            {"char": "指", "romaji": "yubi, shi", "translation": "Dedo/Señalar"},
+            {"char": "政", "romaji": "matsurigoto, sei", "translation": "Política/Gobierno"},
+            {"char": "投", "romaji": "tou, nageru", "translation": "Lanzar"},
+            {"char": "打", "romaji": "utsu, da", "translation": "Golpear"},
+            {"char": "拾", "romaji": "hirou, juu", "translation": "Recoger"},
+            {"char": "界", "romaji": "kai", "translation": "Mundo"},
+            {"char": "集", "romaji": "atsumaru, shuu", "translation": "Reunir"},
+            {"char": "早", "romaji": "hayai, sou", "translation": "Temprano"},
+            {"char": "争", "romaji": "arasou, sou", "translation": "Disputa"},
+            {"char": "秒", "romaji": "byou", "translation": "Segundo"},
+            {"char": "病", "romaji": "yamai, byou", "translation": "Enfermedad"},
+            {"char": "研", "romaji": "togu, ken", "translation": "Investigación"},
+            {"char": "親", "romaji": "oya, shin", "translation": "Padre/Pariente"}
+        ]
+    },
+    "Hiragana": {
+        "Vocales": [
+            {"char": "あ", "romaji": "a"}, {"char": "い", "romaji": "i"}, {"char": "う", "romaji": "u"}, {"char": "え", "romaji": "e"}, {"char": "お", "romaji": "o"},
+        ],
+        "K": [
+            {"char": "か", "romaji": "ka"}, {"char": "き", "romaji": "ki"}, {"char": "く", "romaji": "ku"}, {"char": "け", "romaji": "ke"}, {"char": "こ", "romaji": "ko"},
+        ],
+        "S": [
+            {"char": "さ", "romaji": "sa"}, {"char": "し", "romaji": "shi"}, {"char": "す", "romaji": "su"}, {"char": "せ", "romaji": "se"}, {"char": "そ", "romaji": "so"},
+        ],
+        "T": [
+            {"char": "た", "romaji": "ta"}, {"char": "ち", "romaji": "chi"}, {"char": "つ", "romaji": "tsu"}, {"char": "て", "romaji": "te"}, {"char": "と", "romaji": "to"},
+        ],
+        "N": [
+            {"char": "な", "romaji": "na"}, {"char": "に", "romaji": "ni"}, {"char": "ぬ", "romaji": "nu"}, {"char": "ね", "romaji": "ne"}, {"char": "の", "romaji": "no"},
+        ],
+        "H": [
+            {"char": "は", "romaji": "ha"}, {"char": "ひ", "romaji": "hi"}, {"char": "ふ", "romaji": "fu"}, {"char": "へ", "romaji": "he"}, {"char": "ほ", "romaji": "ho"},
+        ],
+        "M": [
+            {"char": "ま", "romaji": "ma"}, {"char": "み", "romaji": "mi"}, {"char": "む", "romaji": "mu"}, {"char": "め", "romaji": "me"}, {"char": "も", "romaji": "mo"},
+        ],
+        "Y": [
+            {"char": "や", "romaji": "ya"}, {"char": "ゆ", "romaji": "yu"}, {"char": "よ", "romaji": "yo"},
+        ],
+        "R": [
+            {"char": "ら", "romaji": "ra"}, {"char": "り", "romaji": "ri"}, {"char": "る", "romaji": "ru"}, {"char": "れ", "romaji": "re"}, {"char": "ろ", "romaji": "ro"},
+        ],
+        "W": [
+            {"char": "わ", "romaji": "wa"}, {"char": "を", "romaji": ["wo", "o"]}, {"char": "ん", "romaji": "n"}
+        ]
+    },
+    "Katakana": {
+        "Vocales": [
+            {"char": "ア", "romaji": "a"}, {"char": "イ", "romaji": "i"}, {"char": "ウ", "romaji": "u"}, {"char": "エ", "romaji": "e"}, {"char": "オ", "romaji": "o"},
+        ],
+        "K": [
+            {"char": "カ", "romaji": "ka"}, {"char": "キ", "romaji": "ki"}, {"char": "ク", "romaji": "ku"}, {"char": "ケ", "romaji": "ke"}, {"char": "コ", "romaji": "ko"},
+        ],
+        "S": [
+            {"char": "サ", "romaji": "sa"}, {"char": "シ", "romaji": "shi"}, {"char": "ス", "romaji": "su"}, {"char": "セ", "romaji": "se"}, {"char": "ソ", "romaji": "so"},
+        ],
+        "T": [
+            {"char": "タ", "romaji": "ta"}, {"char": "チ", "romaji": "chi"}, {"char": "ツ", "romaji": "tsu"}, {"char": "テ", "romaji": "te"}, {"char": "ト", "romaji": "to"},
+        ],
+        "N": [
+            {"char": "ナ", "romaji": "na"}, {"char": "ニ", "romaji": "ni"}, {"char": "ヌ", "romaji": "nu"}, {"char": "ネ", "romaji": "ne"}, {"char": "ノ", "romaji": "no"},
+        ],
+        "H": [
+            {"char": "ハ", "romaji": "ha"}, {"char": "ヒ", "romaji": "hi"}, {"char": "フ", "romaji": "fu"}, {"char": "ヘ", "romaji": "he"}, {"char": "ホ", "romaji": "ho"},
+        ],
+        "M": [
+            {"char": "マ", "romaji": "ma"}, {"char": "ミ", "romaji": "mi"}, {"char": "ム", "romaji": "mu"}, {"char": "メ", "romaji": "me"}, {"char": "モ", "romaji": "mo"},
+        ],
+        "Y": [
+            {"char": "ヤ", "romaji": "ya"}, {"char": "ユ", "romaji": "yu"}, {"char": "ヨ", "romaji": "yo"},
+        ],
+        "R": [
+            {"char": "ラ", "romaji": "ra"}, {"char": "リ", "romaji": "ri"}, {"char": "ル", "romaji": "ru"}, {"char": "レ", "romaji": "re"}, {"char": "ロ", "romaji": "ro"},
+        ],
+        "W": [
+            {"char": "ワ", "romaji": "wa"}, {"char": "ヲ", "romaji": ["wo", "o"]}, {"char": "ン", "romaji": "n"}
+        ]
+    },
+    "Words": {
+        "Level1": [
+            {"char": "あい", "romaji": "ai", "translation": "Amor"},
+            {"char": "いろ", "romaji": "iro", "translation": "Color"},
+            {"char": "おはよう", "romaji": "ohayou", "translation": "Buenos días"},
+            {"char": "こんにちは", "romaji": "konnichiwa", "translation": "Hola"},
+            {"char": "さようなら", "romaji": "sayounara", "translation": "Adiós"},
+            {"char": "ありがとう", "romaji": "arigatou", "translation": "Gracias"},
+            {"char": "すみません", "romaji": "sumimasen", "translation": "Disculpa"},
+            {"char": "はい", "romaji": "hai", "translation": "Sí"},
+            {"char": "いいえ", "romaji": "iie", "translation": "No"},
+            {"char": "わたし", "romaji": "watashi", "translation": "Yo"},
+            {"char": "あなた", "romaji": "anata", "translation": "Tú"},
+            {"char": "これ", "romaji": "kore", "translation": "Esto"},
+            {"char": "それ", "romaji": "sore", "translation": "Eso"},
+            {"char": "あれ", "romaji": "are", "translation": "Aquello"},
+            {"char": "ここ", "romaji": "koko", "translation": "Aquí"},
+            {"char": "そこ", "romaji": "soko", "translation": "Ahí"},
+            {"char": "あそこ", "romaji": "asoko", "translation": "Allá"},
+            {"char": "みず", "romaji": "mizu", "translation": "Agua"},
+            {"char": "ひかり", "romaji": "hikari", "translation": "Luz"},
+            {"char": "かぜ", "romaji": "kaze", "translation": "Viento"},
+            {"char": "はな", "romaji": "hana", "translation": "Flor/Nariz"},
+            {"char": "き", "romaji": "ki", "translation": "Árbol"},
+            {"char": "みち", "romaji": "michi", "translation": "Camino"},
+            {"char": "ゆめ", "romaji": "yume", "translation": "Sueño"},
+            {"char": "ともだち", "romaji": "tomodachi", "translation": "Amigo"},
+            {"char": "かぞく", "romaji": "kazoku", "translation": "Familia"},
+            {"char": "たべもの", "romaji": "tabemono", "translation": "Comida"},
+            {"char": "のみもの", "romaji": "nomimono", "translation": "Bebida"},
+            {"char": "ほん", "romaji": "hon", "translation": "Libro"},
+            {"char": "え", "romaji": "e", "translation": "Imagen/Dibujo"}
+        ],
+        "Level2": [
+            {"char": "コンピューター", "romaji": "konpyuutaa", "translation": "Computadora"},
+            {"char": "テレビ", "romaji": "terebi", "translation": "Televisión"},
+            {"char": "ラーメン", "romaji": "raamen", "translation": "Ramen"},
+            {"char": "コーヒー", "romaji": "koohii", "translation": "Café"},
+            {"char": "ホテル", "romaji": "hoteru", "translation": "Hotel"},
+            {"char": "パーティー", "romaji": "paatii", "translation": "Fiesta"},
+            {"char": "アニメ", "romaji": "anime", "translation": "Anime"},
+            {"char": "マンガ", "romaji": "manga", "translation": "Manga"},
+            {"char": "ゲーム", "romaji": "geemu", "translation": "Juego"},
+            {"char": "レストラン", "romaji": "resutoran", "translation": "Restaurante"},
+            {"char": "ピザ", "romaji": "piza", "translation": "Pizza"},
+            {"char": "ハンバーガー", "romaji": "hanbaagaa", "translation": "Hamburguesa"},
+            {"char": "インターネット", "romaji": "intaanetto", "translation": "Internet"},
+            {"char": "スマートフォン", "romaji": "sumaatofon", "translation": "Smartphone"},
+            {"char": "カメラ", "romaji": "kamera", "translation": "Cámara"},
+            {"char": "ミュージック", "romaji": "myuujikku", "translation": "Música"},
+            {"char": "スポーツ", "romaji": "supootsu", "translation": "Deporte"},
+            {"char": "サッカー", "romaji": "sakkaa", "translation": "Fútbol"},
+            {"char": "バスケットボール", "romaji": "basukettobooru", "translation": "Baloncesto"},
+            {"char": "テニス", "romaji": "tenisu", "translation": "Tenis"},
+            {"char": "アイスクリーム", "romaji": "aisukuriimu", "translation": "Helado"},
+            {"char": "チョコレート", "romaji": "chokoreeto", "translation": "Chocolate"},
+            {"char": "ケーキ", "romaji": "keeki", "translation": "Pastel"},
+            {"char": "ビール", "romaji": "biiru", "translation": "Cerveza"},
+            {"char": "ワイン", "romaji": "wain", "translation": "Vino"},
+            {"char": "タクシー", "romaji": "takushii", "translation": "Taxi"},
+            {"char": "バス", "romaji": "basu", "translation": "Autobús"},
+            {"char": "エアコン", "romaji": "eakon", "translation": "Aire acondicionado"},
+            {"char": "エレベーター", "romaji": "erebeetaa", "translation": "Elevador"},
+            {"char": "トイレ", "romaji": "toire", "translation": "Baño"}
+        ],
+        "Level3": [
+            {"char": "日本", "romaji": "nihon", "translation": "Japón"},
+            {"char": "山川", "romaji": "yamakawa", "translation": "Montaña y río"},
+            {"char": "人々", "romaji": "hitobito", "translation": "Personas"},
+            {"char": "大手", "romaji": "oote", "translation": "Mano grande"},
+            {"char": "火水", "romaji": "kasui", "translation": "Fuego y agua"},
+            {"char": "男の子", "romaji": "otokonoko", "translation": "Niño (varón)"},
+            {"char": "女の子", "romaji": "onnanoko", "translation": "Niña"},
+            {"char": "食べる", "romaji": "taberu", "translation": "Comer"},
+            {"char": "飲む", "romaji": "nomu", "translation": "Beber"},
+            {"char": "見る", "romaji": "miru", "translation": "Ver"},
+            {"char": "聞く", "romaji": "kiku", "translation": "Escuchar"},
+            {"char": "話す", "romaji": "hanasu", "translation": "Hablar"},
+            {"char": "走る", "romaji": "hashiru", "translation": "Correr"},
+            {"char": "歩く", "romaji": "aruku", "translation": "Caminar"},
+            {"char": "寝る", "romaji": "neru", "translation": "Dormir"},
+            {"char": "起きる", "romaji": "okiru", "translation": "Despertar"},
+            {"char": "本を読む", "romaji": "hon o yomu", "translation": "Leer un libro"},
+            {"char": "手紙を書く", "romaji": "tegami o kaku", "translation": "Escribir una carta"},
+            {"char": "友達に会う", "romaji": "tomodachi ni au", "translation": "Encontrarse con un amigo"},
+            {"char": "学校に行く", "romaji": "gakkou ni iku", "translation": "Ir a la escuela"},
+            {"char": "家に帰る", "romaji": "ie ni kaeru", "translation": "Volver a casa"},
+            {"char": "花を見る", "romaji": "hana o miru", "translation": "Ver flores"},
+            {"char": "山に登る", "romaji": "yama ni noboru", "translation": "Subir una montaña"},
+            {"char": "川で泳ぐ", "romaji": "kawa de oyogu", "translation": "Nadar en un río"},
+            {"char": "木を切る", "romaji": "ki o kiru", "translation": "Cortar un árbol"},
+            {"char": "力を出す", "romaji": "chikara o dasu", "translation": "Sacar fuerza"},
+            {"char": "目を閉じる", "romaji": "me o tojiru", "translation": "Cerrar los ojos"},
+            {"char": "耳を傾ける", "romaji": "mimi o katamukeru", "translation": "Prestar atención"},
+            {"char": "手伝う", "romaji": "tetsudau", "translation": "Ayudar"},
+            {"char": "足を休める", "romaji": "ashi o yasumeru", "translation": "Descansar los pies"}
+        ]
+    },
+    "Phrases": [
+        {"romaji": "konnichiwa", "level1": "こんにちは", "level2": "こんにちは", "level3": "こんにちは", "translation": "Hola"},
+        {"romaji": "ohayou gozaimasu", "level1": "おはようございます", "level2": "おはようございます", "level3": "おはようございます", "translation": "Buenos días"},
+        {"romaji": "konbanwa", "level1": "こんばんは", "level2": "こんばんは", "level3": "こんばんは", "translation": "Buenas noches"},
+        {"romaji": "arigatou gozaimasu", "level1": "ありがとうございます", "level2": "ありがとうございます", "level3": "ありがとうございます", "translation": "Muchas gracias"},
+        {"romaji": "sumimasen", "level1": "すみません", "level2": "すみません", "level3": "すみません", "translation": "Disculpa"},
+        {"romaji": "hai", "level1": "はい", "level2": "はい", "level3": "はい", "translation": "Sí"},
+        {"romaji": "iie", "level1": "いいえ", "level2": "いいえ", "level3": "いいえ", "translation": "No"},
+        {"romaji": "onegaishimasu", "level1": "おねがいします", "level2": "おねがいします", "level3": "お願いします", "translation": "Por favor"},
+        {"romaji": "watashi wa gakusei desu", "level1": "わたしはがくせいです", "level2": "わたしはがくせいです", "level3": "私は学生です", "translation": "Yo soy estudiante"},
+        {"romaji": "hajimemashite", "level1": "はじめまして", "level2": "はじめまして", "level3": "初めまして", "translation": "Encantado de conocerte"},
+        {"romaji": "sayonara", "level1": "さようなら", "level2": "さようなら", "level3": "さようなら", "translation": "Adiós"},
+        {"romaji": "oyasuminasai", "level1": "おやすみなさい", "level2": "おやすみなさい", "level3": "お休みなさい", "translation": "Buenas noches (para dormir)"},
+        {"romaji": "kore wa ikura desu ka", "level1": "これはいくらですか", "level2": "これはいくらですか", "level3": "これはいくらですか", "translation": "¿Cuánto cuesta esto?"},
+        {"romaji": "toire wa doko desu ka", "level1": "といれはどこですか", "level2": "トイレはどこですか", "level3": "トイレはどこですか", "translation": "¿Dónde está el baño?"},
+        {"romaji": "mizu o kudasai", "level1": "みずをください", "level2": "みずをください", "level3": "水をください", "translation": "Agua, por favor"},
+        {"romaji": "koohii o nomimasu", "level1": "こーひーをのみます", "level2": "コーヒーをのみます", "level3": "コーヒーを飲みます", "translation": "Bebo café"},
+        {"romaji": "terebi o mimasu", "level1": "てれびをみます", "level2": "テレビをみます", "level3": "テレビを見ます", "translation": "Veo televisión"},
+        {"romaji": "inu o mimasu", "level1": "いぬをみます", "level2": "いぬをみます", "level3": "犬を見ます", "translation": "Veo un perro"},
+        {"romaji": "hon o yomimasu", "level1": "ほんをよみます", "level2": "ほんをよみます", "level3": "本を読みます", "translation": "Leo un libro"},
+        {"romaji": "tomodachi ni aimasu", "level1": "ともだちにあいます", "level2": "ともだちにあいます", "level3": "友達に会います", "translation": "Me encuentro con un amigo"},
+        {"romaji": "gakkou ni ikimasu", "level1": "がっこうにいきます", "level2": "がっこうにいきます", "level3": "学校に行きます", "translation": "Voy a la escuela"},
+        {"romaji": "hana o mimasu", "level1": "はなをみます", "level2": "はなをみます", "level3": "花を見ます", "translation": "Veo una flor"},
+        {"romaji": "yama ni noborimasu", "level1": "やまにのぼります", "level2": "やまにのぼります", "level3": "山に登ります", "translation": "Subo una montaña"},
+        {"romaji": "kawa de oyogimasu", "level1": "かわでおよぎます", "level2": "かわでおよぎます", "level3": "川で泳ぎます", "translation": "Nado en un río"},
+        {"romaji": "ki o kirimasu", "level1": "きをきります", "level2": "きをきります", "level3": "木を切ります", "translation": "Corto un árbol"},
+        {"romaji": "me o tojimasu", "level1": "めをとじます", "level2": "めをとじます", "level3": "目を閉じます", "translation": "Cierro los ojos"},
+        {"romaji": "te o araimasu", "level1": "てをあらいます", "level2": "てをあらいます", "level3": "手を洗います", "translation": "Lavo las manos"},
+        {"romaji": "raamen o tabemasu", "level1": "らーめんをたべます", "level2": "ラーメンをたべます", "level3": "ラーメンを食べます", "translation": "Como ramen"},
+        {"romaji": "anime o mimasu", "level1": "あにめをみます", "level2": "アニメをみます", "level3": "アニメを見ます", "translation": "Veo anime"},
+        {"romaji": "hoteru ni tomari masu", "level1": "ほてるにとまります", "level2": "ホテルにとまります", "level3": "ホテルに泊まります", "translation": "Me quedo en un hotel"}
+    ]
+}
+
+# Variables
+current_list = []
+current_index = [0]
+shown_answer = [False]
+correct_count = [0]
+error_count = [0]
+shuffled_list = []
+sequential_index = [0]
+current_item = [{}]
+repeat_mode = [True]  # True = bucle, False = continuar
+progress_label = None
+line_vars = {}  # Diccionario para almacenar las variables de los checkboxes
+current_type = [""]  # Almacena el tipo actual (Kanji, Hiragana, Katakana, Words, Phrases)
+
+# ========== FUNCIONES PRINCIPALES ==========
+
+def update_score_label():
+    score_label.config(text=f"Aciertos: {correct_count[0]}   Errores: {error_count[0]}")
+    progress_label.config(text=f"{sequential_index[0]} / {len(shuffled_list)}")
+
+def start_practice(type_selected):
+    correct_count[0] = 0
+    error_count[0] = 0
+    repeat_mode[0] = (mode_var.get() == "bucle")
+    current_type[0] = type_selected
+    update_score_label()
+
+    # Limpiar lines_frame antes de actualizar
+    for widget in lines_frame.winfo_children():
+        widget.destroy()
+    line_vars.clear()
+
+    # Todos los tipos ahora usan checkboxes
+    main_menu.pack_forget()
+    practice_frame.pack()
+    update_practice_lines(type_selected)
+
+def update_practice_lines(type_selected):
+    # Limpia frame
+    for widget in lines_frame.winfo_children():
+        widget.destroy()
+    line_vars.clear()
+
+    if type_selected in ["Hiragana", "Katakana", "Words", "Kanji"]:
+        lines = kana_data[type_selected].keys()
+    elif type_selected == "Phrases":
+        lines = ["Level1", "Level2", "Level3"]  # Niveles fijos para Phrases
+    else:
+        lines = []
+
+    for line in lines:
+        var = tk.BooleanVar(value=True)
+        chk = tk.Checkbutton(lines_frame, text=line, variable=var, bg=dark_bg, fg=dark_fg,
+                             selectcolor=dark_bg, activebackground=dark_bg,
+                             command=lambda: update_current_list(type_selected))
+        chk.pack(side="left", padx=5)
+        line_vars[line] = var
+
+    update_current_list(type_selected)
+
+def update_current_list(type_selected):
+    # Construye current_list con líneas seleccionadas
+    selected_lines = [line for line, var in line_vars.items() if var.get()]
+    combined_list = []
+
+    if type_selected in ["Hiragana", "Katakana", "Words", "Kanji"]:
+        for line in selected_lines:
+            combined_list.extend(kana_data[type_selected][line])
+    elif type_selected == "Phrases":
+        for line in selected_lines:
+            level_key = line.lower()  # e.g., "level1"
+            for phrase in kana_data["Phrases"]:
+                if level_key in phrase:
+                    combined_list.append({"char": phrase[level_key], "romaji": phrase["romaji"], "translation": phrase["translation"]})
+    
+    if combined_list:
+        current_list[:] = combined_list
+        shuffled_list[:] = current_list[:]
+        random.shuffle(shuffled_list)
+        sequential_index[0] = 0
+        entry.config(state="normal")
+        check_button.config(state="normal")
+        show_button.config(state="normal")
+        result_label.config(text="")
+        show_next()
+    else:
+        # Si no seleccionaron nada, vacía la lista y limpia la práctica
+        current_list.clear()
+        shuffled_list.clear()
+        sequential_index[0] = 0
+        char_label.config(text="")
+        entry.delete(0, tk.END)
+        entry.config(state="disabled")
+        check_button.config(state="disabled")
+        show_button.config(state="disabled")
+        result_label.config(text="Selecciona al menos una línea para practicar.", fg=error_color)
+
+def show_next():
+    if sequential_index[0] >= len(shuffled_list):
+        if repeat_mode[0]:
+            random.shuffle(shuffled_list)
+            sequential_index[0] = 0
+        else:
+            result_label.config(text="🎉 ¡Lección completada!", fg=correct_color)
+            entry.config(state="disabled")
+            check_button.config(state="disabled")
+            show_button.config(state="disabled")
+            update_score_label()
+            return
+
+    current_item[0] = shuffled_list[sequential_index[0]]
+    sequential_index[0] += 1
+
+    # Mostrar el carácter/frase y su traducción
+    if "translation" in current_item[0]:
+        char_label.config(text=f"{current_item[0]['char']}\n{current_item[0]['translation']}")
+    else:
+        char_label.config(text=current_item[0]["char"])  # Para Hiragana/Katakana sin traducción
+
+    entry.delete(0, tk.END)
+    entry.config(bg="white", state="normal")
+    result_label.config(text="")
+    show_button.config(state=tk.NORMAL)
+    check_button.config(state=tk.NORMAL)
+
+    update_score_label()
+
+def check_answer():
+    user_input = entry.get().strip().lower()
+    if not user_input:
+        result_label.config(text="Por favor, ingresa una respuesta.", fg=error_color)
+        return
+    correct = current_item[0]["romaji"]
+
+    # Permitir múltiples respuestas válidas
+    if isinstance(correct, list):
+        is_correct = user_input in correct
+    else:
+        is_correct = user_input == correct
+
+    if is_correct:
+        entry.config(bg=correct_color)
+        result_label.config(text="✔ Muy bien!", fg=correct_color)
+        correct_count[0] += 1
+        update_score_label()
+        root.after(800, show_next)
+    else:
+        entry.config(bg=error_color)
+        result_label.config(text="✖ Nel", fg=error_color)
+        error_count[0] += 1
+        update_score_label()
+
+def show_answer():
+    correct = current_item[0]["romaji"]
+    result_label.config(text=f"Pronunciación: {correct}", fg=hint_color)
+    shown_answer[0] = True
+    show_button.config(state=tk.DISABLED)
+
+def go_back_to_menu():
+    practice_frame.pack_forget()
+    main_menu.pack()
+    correct_count[0] = 0
+    error_count[0] = 0
+    update_score_label()
+
+# ========== INTERFAZ ==========
+
+root = tk.Tk()
+root.title("訓読み Escritura Japonesa by Inor95")
+root.geometry("800x800")
+root.configure(bg=dark_bg)
+
+# Menú principal
+main_menu = tk.Frame(root, bg=dark_bg)
+title = tk.Label(main_menu, text="Elige la tortura de hoy", font=("Georgia", 50), fg=accent_color, bg=dark_bg)
+title.pack(pady=10)
+
+# Etiquetas "Nippon"
+nippon_kanji = tk.Label(main_menu, text="日本", font=("Arial", 40), fg=dark_fg, bg=dark_bg)
+nippon_kanji.pack()
+btn_kanji = tk.Button(main_menu, text="Kanji", font=("Arial", 25), width=15, bg=accent_color, fg="black", command=lambda: start_practice("Kanji"))
+btn_kanji.pack(pady=5)
+
+nippon_hira = tk.Label(main_menu, text="にほん", font=("Arial", 40), fg=dark_fg, bg=dark_bg)
+nippon_hira.pack()
+btn_hira = tk.Button(main_menu, text="Hiragana", font=("Arial", 25), width=15, bg=accent_color, fg="black", command=lambda: start_practice("Hiragana"))
+btn_hira.pack(pady=5)
+
+nippon_kata = tk.Label(main_menu, text="ニホン", font=("Arial", 40), fg=dark_fg, bg=dark_bg)
+nippon_kata.pack()
+btn_kata = tk.Button(main_menu, text="Katakana", font=("Arial", 25), width=15, bg=accent_color, fg="black", command=lambda: start_practice("Katakana"))
+btn_kata.pack(pady=5)
+
+# Botón para Words
+nippon_words = tk.Label(main_menu, text="言葉", font=("Arial", 40), fg=dark_fg, bg=dark_bg)  # Palabras
+nippon_words.pack()
+btn_words = tk.Button(main_menu, text="Palabras", font=("Arial", 25), width=15, bg=accent_color, fg="black", command=lambda: start_practice("Words"))
+btn_words.pack(pady=5)
+
+# Nuevo botón para Phrases
+nippon_phrases = tk.Label(main_menu, text="フレーズ", font=("Arial", 40), fg=dark_fg, bg=dark_bg)  # Frases
+nippon_phrases.pack()
+btn_phrases = tk.Button(main_menu, text="Frases", font=("Arial", 25), width=15, bg=accent_color, fg="black", command=lambda: start_practice("Phrases"))
+btn_phrases.pack(pady=5)
+
+mode_frame = tk.Frame(main_menu, bg=dark_bg)
+mode_frame.pack(pady=10)
+
+mode_label = tk.Label(mode_frame, text="Modo:", fg=dark_fg, bg=dark_bg, font=("Arial", 14))
+mode_label.pack(side="left")
+
+mode_var = tk.StringVar(value="bucle")
+
+mode_bucle = tk.Radiobutton(mode_frame, text="Bucle", variable=mode_var, value="bucle", bg=dark_bg, fg=dark_fg, selectcolor=dark_bg)
+mode_bucle.pack(side="left", padx=5)
+
+mode_cont = tk.Radiobutton(mode_frame, text="Una vez", variable=mode_var, value="una_vez", bg=dark_bg, fg=dark_fg, selectcolor=dark_bg)
+mode_cont.pack(side="left", padx=5)
+
+main_menu.pack()
+
+# Pantalla de práctica
+practice_frame = tk.Frame(root, bg=dark_bg)
+
+lines_frame = tk.Frame(practice_frame, bg=dark_bg)
+lines_frame.pack(pady=10)
+
+char_label = tk.Label(practice_frame, text="", font=("Arial", 40), bg=dark_bg, fg=accent_color)  # Fuente ajustada para incluir traducción
+char_label.pack(pady=15)
+
+entry = tk.Entry(practice_frame, font=("Arial", 30), justify="center")
+entry.pack()
+
+check_button = tk.Button(practice_frame, text="Revisar", font=("Arial", 25), width=10, height=2, command=check_answer, bg=accent_color)
+check_button.pack(pady=2)
+
+show_button = tk.Button(practice_frame, text="Pista", font=("Arial", 25), width=10, height=2, command=show_answer, bg=hint_color)
+show_button.pack(pady=2)
+
+result_label = tk.Label(practice_frame, text="", font=("Arial", 35), bg=dark_bg)
+result_label.pack(pady=5)
+
+score_label = tk.Label(practice_frame, text="Aciertos: 0", font=("Arial", 20), fg=dark_fg, bg=dark_bg)
+score_label.pack()
+
+progress_label = tk.Label(practice_frame, text="0 / 0", font=("Arial", 18), fg=hint_color, bg=dark_bg)
+progress_label.pack()
+
+back_button = tk.Button(practice_frame, text="Volver", font=("Georgia", 20), width=10, height=2, command=go_back_to_menu, bg="#555", fg="white")
+back_button.pack(pady=20)
+
+root.bind('<Return>', lambda event: check_answer())
+root.mainloop()
